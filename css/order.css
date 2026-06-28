@@ -1,0 +1,266 @@
+/* =========================================================
+   1. CSS VARIABLES (Deep Space / Cyberpunk Theme)
+========================================================= */
+:root {
+    --bg-main: #050816;          /* Main Background */
+    --section-bg: #0F172A;       /* Sections / Navbar */
+    --card-bg: #111827;          /* Cards / Elements */
+    --accent-primary: #00E5FF;   /* Primary Accent (Cyan) */
+    --accent-secondary: #8B5CF6; /* Secondary Accent (Purple) */
+    --hover-glow: #22D3EE;       /* Hover Glow */
+    --text-main: #F8FAFC;        /* White Text */
+    --text-dim: #94A3B8;         /* Gray Text */
+}
+
+/* =========================================================
+   2. GLOBAL RESET
+========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================================
+   3. TYPOGRAPHY & SPACING
+========================================================= */
+.section-title {
+    text-align: center;
+    color: var(--accent-primary);
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+.page-content {
+    padding-top: 120px;
+    padding-bottom: 60px;
+    padding-left: 20px;
+    padding-right: 20px;
+    flex-grow: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* =========================================================
+   4. NAVIGATION BAR
+========================================================= */
+.navbar {
+    background-color: var(--section-bg);
+    padding: 20px 20px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    border-bottom: 1px solid var(--card-bg); 
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    text-decoration: none;
+    color: var(--accent-primary);
+    font-weight: bold;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+    color: var(--text-dim);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dim);
+    font-weight: bold;
+    padding: 5px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-primary);
+}
+
+/* =========================================================
+   5. HERO AREA (Home Page Layout)
+========================================================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 80px 20px 0 20px;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    width: 100%;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+    text-align: left;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.hero-text h2 {
+    color: var(--accent-primary);
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    color: var(--text-dim);
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image img {
+    width: 200%;
+    max-width: 380px;
+    border-radius: 50%;
+    object-fit:cover;
+    aspect-ratio: 1/1;
+}
+
+/* =========================================================
+   6. BUTTONS
+========================================================= */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid var(--accent-primary);
+    color: var(--accent-primary);
+    background-color: transparent;
+    text-decoration: none;
+    border-radius: 5px;
+    margin: 10px 5px 10px 0;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: var(--accent-primary);
+    color: var(--bg-main);
+   
+}
+
+/* =========================================================
+   7. CARDS & GRIDS (For Inner Pages)
+========================================================= */
+.glass-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #1e293b; 
+    text-align: left;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.glass-card:hover {
+    transform: translateY(-10px);
+  
+ 
+}
+
+.glass-card h3 {
+    color: var(--text-main);
+    margin-bottom: 15px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* =========================================================
+   8. FORMS (For the Contact Page)
+========================================================= */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--bg-main);
+    border: 1px solid var(--section-bg);
+    color: var(--text-main);
+    border-radius: 4px;
+    margin-top: 5px;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border: 1px solid var(--accent-primary);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+}
+
+/* =========================================================
+   9. FOOTER
+========================================================= */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--section-bg);
+    color: var(--text-dim);
+    margin-top: auto;
+    border-top: 1px solid var(--card-bg);
+}
+
+/* =========================================================
+   10. MOBILE RESPONSIVENESS
+========================================================= */
+@media (max-width: 768px) {
+    .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .hero-text {
+        text-align: center;
+    }
+
+    .hero-image img {
+        max-width: 260px;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
