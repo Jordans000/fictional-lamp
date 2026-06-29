@@ -145,6 +145,7 @@ body {
     flex: 1;
     display: flex;
     justify-content: center;
+    margin-left: 30px;
 }
 
 .hero-image img {
@@ -231,15 +232,51 @@ input:focus, textarea:focus {
 /* =========================================================
    9. FOOTER
 ========================================================= */
+/* Basic footer styling */
 footer {
-    text-align: center;
-    padding: 20px;
-    background-color: var(--section-bg);
-    color: var(--text-dim);
-    margin-top: auto;
-    border-top: 1px solid var(--card-bg);
+  background-color: var(--section-bg);
+  color: var(--text-dim);
+  padding: 20px 10px;
+  text-align: center;
+  font-family: sans-serif;
+  
 }
 
+footer h3 {
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+/* Strip default list styling and use Flexbox */
+.social-icons {
+  list-style: none;
+  padding:40px 20px;
+  margin: 0 0 10px 0;
+  display: flex;
+  justify-content: center; /* Centers the icons horizontally */
+  gap: 25px; /* Creates equal space between each icon */
+}
+
+/* Style the links/icons */
+.social-icons a {
+  color: #cccccc; /* Default icon color */
+  font-size: 20px; /* Icon size */
+  transition: color 0.3s ease, transform 0.3s ease; /* Smooth animation */
+  display: inline-block;
+}
+
+
+/* Optional: Brand-specific hover colors */
+.social-icons a[aria-label="Twitter"]:hover { color: #1DA1F2; }
+.social-icons a[aria-label="LinkedIn"]:hover { color: #0077B5; }
+
+
+/* Copyright text styling */
+footer p {
+  font-size: 14px;
+  color: #777777;
+  margin: 0;
+}
 /* =========================================================
    10. MOBILE RESPONSIVENESS
 ========================================================= */
