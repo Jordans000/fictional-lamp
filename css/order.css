@@ -53,6 +53,12 @@ body.page-fade-out {
     body.page-fade-out {
         transition: none;
     }
+     .hero-text > *{
+    animation:none;
+    opacity: 1;
+
+     }   
+    
 }
 
 /* =========================================================
@@ -150,6 +156,14 @@ body.page-fade-out {
 
 }
 
+.hero-eyebrow {
+    color: var(--accent-secondary);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
 .hero-text h1 {
     font-size: 3rem;
     margin-bottom: 10px;
@@ -175,11 +189,17 @@ body.page-fade-out {
 }
 
 .hero-image img {
-    width: 200%;
+    width: 100%;
     max-width: 380px;
     border-radius: 50%;
-    object-fit:cover;
+    object-fit: cover;
     aspect-ratio: 1/1;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hero-image img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
 }
 
 /* =========================================================
@@ -202,6 +222,16 @@ body.page-fade-out {
     background-color: var(--accent-primary);
     color: var(--bg-main);
    
+}
+
+.btn-primary {
+    background-color: var(--accent-primary);
+    color: var(--bg-main);
+}
+
+.btn-primary:hover {
+    background-color: var(--hover-glow);
+    border-color: var(--hover-glow);
 }
 
 /* =========================================================
@@ -390,7 +420,31 @@ footer p {
 
 
 
+/* =========================================================
+   12. HERO ENTRANCE ANIMATION
+========================================================= */
+.hero-text > * {
+    opacity: 0;
+    animation: hero-fade-up 0.8s ease forwards;
+}
 
+.hero-text > *:nth-child(1) { animation-delay: 0.1s; }
+.hero-text > *:nth-child(2) { animation-delay: 0.25s; }
+.hero-text > *:nth-child(3) { animation-delay: 0.4s; }
+.hero-text > *:nth-child(4) { animation-delay: 0.55s; }
+.hero-text > *:nth-child(5) { animation-delay: 0.7s; }
+.hero-text > *:nth-child(6) { animation-delay: 0.8s; }
+
+@keyframes hero-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
 /*
 =================================================
