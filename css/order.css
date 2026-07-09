@@ -147,6 +147,7 @@ body.page-fade-out {
 .hero-text {
     flex: 1;
     text-align: left;
+
 }
 
 .hero-text h1 {
@@ -329,7 +330,69 @@ footer p {
     text-align: center;
   }
 }
+
+
 /* =========================================================
+   11. TIMELINE
+========================================================= */
+.timeline {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.timeline-item {
+    background-color: var(--card-bg);
+    border-left: 3px solid var(--accent-primary);
+    border-radius: 8px;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+}
+
+.timeline-item .timeline-date {
+    display: block;
+    color: var(--accent-secondary);
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.timeline-item h3 {
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    color: var(--text-dim);
+}
+
+/* =========================================================
+ TAGS / PILLS
+========================================================= */
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.tag {
+    background-color: var(--section-bg);
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+
+
+
+/*
+=================================================
    10. MOBILE RESPONSIVENESS
 ========================================================= */
 @media (max-width: 768px) {
@@ -353,3 +416,5 @@ footer p {
         gap: 15px;
     }
 }
+
+
