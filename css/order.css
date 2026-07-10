@@ -44,6 +44,8 @@ body.page-fade-out {
     to { opacity: 1; }
 }
 
+ 
+
 @media (prefers-reduced-motion: reduce) {
     body {
         animation: none;
@@ -53,12 +55,15 @@ body.page-fade-out {
     body.page-fade-out {
         transition: none;
     }
-     .hero-text > *{
-    animation:none;
-    opacity: 1;
 
-     }   
-    
+    .hero-text > * {
+        animation: none;
+        opacity: 1;
+    }
+
+    .reveal {
+        transition: none;
+    }
 }
 
 /* =========================================================
@@ -258,6 +263,10 @@ body.page-fade-out {
     margin-bottom: 15px;
 }
 
+.glass-card h3:not(:first-child) {
+    margin-top: 25px;
+}
+
 .grid-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -427,6 +436,25 @@ footer p {
     opacity: 0;
     animation: hero-fade-up 0.8s ease forwards;
 }
+ 
+/* =========================================================
+   13. SCROLL REVEAL ANIMATION
+========================================================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline-item.reveal:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
 
 .hero-text > *:nth-child(1) { animation-delay: 0.1s; }
 .hero-text > *:nth-child(2) { animation-delay: 0.25s; }
