@@ -13,6 +13,58 @@ document.addEventListener("DOMContentLoaded", function () {
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
+    
+// ---- Contact form submission via Formspree (AJAX, no page reload) ----
+  const contactForm = document.getElementById("contact-form");
+
+  if (contactForm) {
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const statusEl = document.getElementById("form-status");
+    const originalBtnText = submitBtn.textContent;
+
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      statusEl.textContent = "";
+      statusEl.className = "form-status";
+
+      const formData = new FormData(contactForm);
+
+      fetch(contactForm.action, {
+        method: "POST",
+        body: formData,
+        headers: {
+          Accept: "application/json",
+        },
+      })
+        .then(function (response) {
+          if (response.ok) {
+            statusEl.textContent = "Yoo—thanks for reaching out dawg! I'll get back to you if I can.";
+            statusEl.classList.add("success");
+            contactForm.reset();
+          } else {
+            return response.json().then(function (data) {
+              const message =
+                data && data.errors
+                  ? data.errors.map(function (err) { return err.message; }).join(", ")
+                  : "Something went wrong. Please try again or email me directly.";
+              statusEl.textContent = message;
+              statusEl.classList.add("error");
+            });
+          }
+        })
+        .catch(function () {
+          statusEl.textContent = "Network error — please check your connection and try again.";
+          statusEl.classList.add("error");
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        });
+    });
+  }
 
   // Highlight the nav link matching the current page
   const currentPage = window.location.pathname.split("/").pop() || "index.html";

@@ -1,88 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact | Muwanguzi Jordan</title>
-    <link rel="stylesheet" href="css/order.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-</head>
-<body>
+    <link rel="stylesheet" href="css/order.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
 
+    
+
+<!-- contact.html -->
+<meta name="description" content="Get in touch with Jordan Muwanguzi for collaboration, robotics education, or network engineering projects.">
+  </head>
+  <body>
     <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                 <i class="fa-brands fa-atlassian"></i>
-            </a>
-            <div class="nav-links">
-                <span><a href="index.html">Home</a></span> |
-                <span><a href="about.html">About</a></span> |
-                <span><a href="skills.html">Skills</a></span> |
-                <span><a href="project.html">Projects</a></span> |
-                <span><a href="contact.html">Contact</a></span>
-            </div>
+      <div class="nav-container">
+        <a href="index.html" class="logo">
+          <i class="fa-brands fa-atlassian"></i>
+        </a>
+        <div class="nav-links">
+          <span><a href="index.html">Home</a></span> |
+          <span><a href="about.html">About</a></span> |
+          <span><a href="skills.html">Skills</a></span> |
+          <span><a href="project.html">Projects</a></span> |
+          <span><a href="contact.html">Contact</a></span>
         </div>
+      </div>
     </nav>
 
     <div class="page-content">
-        <h2 class="section-title">Reach Out</h2>
-        
-        <div class="glass-card" style="max-width: 600px; margin: 0 auto;">
-            <p style="margin-bottom: 20px; text-align: center;">Interested in collaboration, robotics education, or network engineering? Send me a message below.</p>
-            
-            <form>
-                <div style="margin-bottom: 15px;">
-                    <label for="name" style="display: block; margin-bottom: 5px; color: var(--accent-color);">Name:</label>
-                    <input type="text" id="name" required style="width: 100%; padding: 10px; background: #222; border: 1px solid #444; color: white; border-radius: 4px;">
-                </div>
+      <h2 class="section-title">Reach Out</h2>
 
-                <div style="margin-bottom: 15px;">
-                    <label for="email" style="display: block; margin-bottom: 5px; color: var(--accent-color);">Email:</label>
-                    <input type="email" id="email" required style="width: 100%; padding: 10px; background: #222; border: 1px solid #444; color: white; border-radius: 4px;">
-                </div>
+      <div class="glass-card" style="max-width: 600px; margin: 0 auto">
+        <p style="margin-bottom: 20px; text-align: center">
+          Interested in collaboration, robotics education, or network
+          engineering? Send me a message below.
+        </p>
+ 
 
-                <div style="margin-bottom: 20px;">
-                    <label for="message" style="display: block; margin-bottom: 5px; color: var(--accent-color);">Message:</label>
-                    <textarea id="message" rows="5" required style="width: 100%; padding: 10px; background: #222; border: 1px solid #444; color: white; border-radius: 4px;"></textarea>
-                </div>
-
-                <button type="submit" class="btn" style="width: 100%;">Transmit Message</button>
-            </form>
-        </div>
+        <form id="contact-form" action="https://formspree.io/f/xkodwrlq" method="POST">
+    <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
     </div>
-   
-   <footer>
-        <div class="footer-container">
-          
 
-            <ul class="social-icons">
-                <li>
-                    <a href="https://twitter.com/Jordz256" target="_blank" rel="noopener noreferrer"
-                        aria-label="Twitter">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                </li>
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+    </div>
 
-                <li>
-                    <a href="https://linkedin.com/in/jordanmuwanguzi" target="_blank" rel="noopener noreferrer"
-                        aria-label="LinkedIn">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                </li>
+    <div class="form-group">
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+    </div>
 
-                <li>
-                    <a href="https://github.com/Jordans000" target="_blank" rel="noopener noreferrer"
-                        aria-label="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                </li>
-            </ul>
+    <!-- Honeypot spam trap: invisible to real visitors, but bots that auto-fill every
+         field will fill this one too. Formspree silently discards submissions where
+         this field is non-empty. -->
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 
-            <p>&copy; <span id="year">2026</span> Jordan Muwanguzi. All Rights Reserved.</p>
-        </div>
+    <button type="submit" class="btn btn-primary" style="width: 100%;">Transmit Message</button>
+
+    <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+</form>
+        
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-container">
+        <ul class="social-icons">
+          <li>
+            <a
+              href="https://twitter.com/Jordz256"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Twitter"
+            >
+              <i class="fab fa-twitter"></i>
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://linkedin.com/in/jordanmuwanguzi"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://github.com/Jordans000"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
+              <i class="fab fa-github"></i>
+            </a>
+          </li>
+        </ul>
+
+        <p>
+          &copy; <span id="year">2026</span> Jordan Muwanguzi. All Rights
+          Reserved.
+        </p>
+      </div>
     </footer>
 
-
     <script src="js/java.js"></script>
-</body>
+  </body>
 </html>
