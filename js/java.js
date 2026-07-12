@@ -13,6 +13,38 @@ document.addEventListener("DOMContentLoaded", function () {
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
+
+
+ // ---- Skill card 3D tilt + cursor spotlight (skills.html) ----
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (canHover && !reduceMotion) {
+    const tiltCards = document.querySelectorAll(".glass-card");
+    const MAX_TILT = 8;
+
+    tiltCards.forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        card.style.setProperty("--mouse-x", (x / rect.width) * 100 + "%");
+        card.style.setProperty("--mouse-y", (y / rect.height) * 100 + "%");
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateY = ((x - centerX) / centerX) * MAX_TILT;
+        const rotateX = ((centerY - y) / centerY) * MAX_TILT;
+
+        card.style.transform =
+          "perspective(800px) rotateX(" + rotateX + "deg) rotateY(" + rotateY + "deg) translateY(-6px)";
+      });
+
+      card.addEventListener("mouseleave", function () {
+        card.style.transform = "perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0)";
+      });
+    });
+  } 
     
 // ---- Contact form submission via Formspree (AJAX, no page reload) ----
   const contactForm = document.getElementById("contact-form");

@@ -267,14 +267,20 @@ body.page-fade-out {
     border: 1px solid #1e293b; 
     text-align: left;
     margin-bottom: 20px;
-    transition: 0.3s;
+    transition:transform 0.15s ease-out,box-shadow 0.3s ease;
+    will-change:transform;
+     --mouse-x: 50%;
+    --mouse-y: 50%;
+    position: relative;              /* skip if already added from the previous guide */
+    overflow: hidden; 
 }
 
-.glass-card:hover {
+/*.glass-card:hover {
     transform: translateY(-10px);
   
  
 }
+    */
 
 .glass-card h3 {
     color: var(--text-main);
@@ -291,6 +297,45 @@ body.page-fade-out {
     gap: 30px;
 }
 
+.glass-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle 220px at var(--mouse-x) var(--mouse-y),
+        rgba(0, 229, 255, 0.15),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.glass-card:hover::after {
+    opacity: 1;
+}
+
+.glass-card:hover {
+    box-shadow: 0 20px 40px rgba(0, 229, 255, 0.12);
+    transform: translateY(-10px);
+}
+/* delay when you hover over the card instead of instant snaping */
+.tag-list .tag:nth-child(1) { animation-delay: 0s; }
+.tag-list .tag:nth-child(2) { animation-delay: 0.05s; }
+.tag-list .tag:nth-child(3) { animation-delay: 0.1s; }
+.tag-list .tag:nth-child(4) { animation-delay: 0.15s; }
+.tag-list .tag:nth-child(5) { animation-delay: 0.2s; }
+
+.tag-list .tag {
+    opacity: 0;
+    animation: tag-pop 0.4s ease forwards;
+}
+
+@keyframes tag-pop {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+    
 /* =========================================================
    8. FORMS (For the Contact Page)
 ========================================================= */
